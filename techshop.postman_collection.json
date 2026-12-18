@@ -1,0 +1,2170 @@
+{
+  "info": {
+    "_postman_id": "218478d9-eed7-43a9-8fc5-12897c8a4696",
+    "name": "TechShop API Tests",
+    "description": "Contract-focused API tests derived from swagger.json and test-ideas.md. Run requests in order; the successful login saves authToken, and the cart setup saves cartItemId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "createdAt": "2026-12-18T13:32:03.000Z",
+    "updatedAt": "2026-12-18T13:54:50.000Z",
+    "lastUpdatedBy": "26737025",
+    "uid": "26737025-218478d9-eed7-43a9-8fc5-12897c8a4696"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login - valid credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Token is returned\", function () { pm.expect(body.token).to.be.a(\"string\").and.not.empty; });",
+                  "if (body.token) pm.collectionVariables.set(\"authToken\", body.token);"
+                ]
+              }
+            }
+          ],
+          "id": "21aa5569-440d-4296-8efd-8931713f5f26",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"demo@techshop.com\",\"password\":\"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-21aa5569-440d-4296-8efd-8931713f5f26"
+        },
+        {
+          "name": "Login - missing email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "403bcf82-7f6b-4afd-9e69-911b901e5c48",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\":\"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-403bcf82-7f6b-4afd-9e69-911b901e5c48"
+        },
+        {
+          "name": "Login - missing password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "d193047c-057e-495c-ab5c-07a9762542b6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"demo@techshop.com\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-d193047c-057e-495c-ab5c-07a9762542b6"
+        },
+        {
+          "name": "Login - wrong password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "663796e5-8f2e-4ea7-a9d2-9e420f90c966",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"demo@techshop.com\",\"password\":\"wrong-password\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-663796e5-8f2e-4ea7-a9d2-9e420f90c966"
+        },
+        {
+          "name": "Login - unknown email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "04437446-a271-4c75-ba94-037e062e3c64",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"unknown@techshop.com\",\"password\":\"password123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-04437446-a271-4c75-ba94-037e062e3c64"
+        }
+      ],
+      "id": "475b8cf6-a4f1-45aa-bcf8-7891a981c9ec",
+      "createdAt": "2026-12-18T13:32:04.000Z",
+      "updatedAt": "2026-12-18T13:32:04.000Z",
+      "uid": "26737025-475b8cf6-a4f1-45aa-bcf8-7891a981c9ec"
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get products - all",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Response is an array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                ]
+              }
+            }
+          ],
+          "id": "121aa129-c7e8-47a1-b6fb-246ccd197951",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-121aa129-c7e8-47a1-b6fb-246ccd197951"
+        },
+        {
+          "name": "Get products - undocumented category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Unknown category returns an empty list\", function () { pm.expect(pm.response.json()).to.be.an(\"array\").that.is.empty; });"
+                ]
+              }
+            }
+          ],
+          "id": "3d004ea2-ceba-48f9-838d-ddbee1681084",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products?category=unknown-category",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "unknown-category"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-3d004ea2-ceba-48f9-838d-ddbee1681084"
+        },
+        {
+          "name": "Get products - repeated category query",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "id": "d72e804c-85c6-4da7-b3ba-01d7029bdd27",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products?category=audio&category=computers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "audio"
+                },
+                {
+                  "key": "category",
+                  "value": "computers"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-d72e804c-85c6-4da7-b3ba-01d7029bdd27"
+        },
+        {
+          "name": "Get product - known ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "id": "67b6b222-c430-4dd0-9cc4-cc2d5d8c6d54",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-67b6b222-c430-4dd0-9cc4-cc2d5d8c6d54"
+        },
+        {
+          "name": "Get product - nonexistent ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "id": "46c75010-8aef-4d83-9328-8280b1eca311",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/99999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "99999"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-46c75010-8aef-4d83-9328-8280b1eca311"
+        },
+        {
+          "name": "Get product - non-integer ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "id": "64c86389-5f2d-48e7-9a91-d5ccdd0dc209",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/abc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "abc"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-64c86389-5f2d-48e7-9a91-d5ccdd0dc209"
+        }
+      ],
+      "id": "bba23731-9f38-454b-8f3c-7aaf36fac75e",
+      "createdAt": "2026-12-18T13:32:04.000Z",
+      "updatedAt": "2026-12-18T13:32:04.000Z",
+      "uid": "26737025-bba23731-9f38-454b-8f3c-7aaf36fac75e"
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "Get cart - authenticated",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "id": "a67f0ae6-16b6-4cf2-832b-2db2a5b1675f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-a67f0ae6-16b6-4cf2-832b-2db2a5b1675f"
+        },
+        {
+          "name": "Get cart - missing authorization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "8a63a8aa-8fb5-448c-b9dc-3d345c0d360d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-8a63a8aa-8fb5-448c-b9dc-3d345c0d360d"
+        },
+        {
+          "name": "Get cart - invalid bearer token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "40a2804a-c060-4302-85da-a9c3adf1a78b",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.token.value"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-40a2804a-c060-4302-85da-a9c3adf1a78b"
+        },
+        {
+          "name": "Add cart item - valid product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "if (body.items && body.items.length) pm.collectionVariables.set(\"cartItemId\", body.items[0].id);"
+                ]
+              }
+            }
+          ],
+          "id": "3281a210-1c5f-47ea-8a5f-7ed33eb7ac52",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":1,\"quantity\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-3281a210-1c5f-47ea-8a5f-7ed33eb7ac52"
+        },
+        {
+          "name": "Add cart item - missing productId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "d33a7363-446d-4718-ae6b-0fddf2f8b683",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-d33a7363-446d-4718-ae6b-0fddf2f8b683"
+        },
+        {
+          "name": "Add cart item - missing quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "ba45d879-8fc4-465e-9694-2946c8cd6b5b",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-ba45d879-8fc4-465e-9694-2946c8cd6b5b"
+        },
+        {
+          "name": "Add cart item - quantity below minimum",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "7609b56b-e89f-479c-8095-bd5ea27e07ae",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":1,\"quantity\":0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-7609b56b-e89f-479c-8095-bd5ea27e07ae"
+        },
+        {
+          "name": "Add cart item - unknown product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "id": "ce57d9cc-57af-4fdc-a664-7cf46600954a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":99999,\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-ce57d9cc-57af-4fdc-a664-7cf46600954a"
+        },
+        {
+          "name": "Add cart item - missing authorization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "3a3a0128-8c5e-40b0-b42b-fc76c0feec21",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":1,\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-3a3a0128-8c5e-40b0-b42b-fc76c0feec21"
+        },
+        {
+          "name": "Add cart item - invalid bearer token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "90d1b5af-8a3a-4748-a2da-1d04b5911812",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.token.value"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"productId\":1,\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-90d1b5af-8a3a-4748-a2da-1d04b5911812"
+        },
+        {
+          "name": "Update cart item - valid quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "id": "057aac58-d5ff-4664-b75a-25d684cec5c1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/{{cartItemId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "{{cartItemId}}"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-057aac58-d5ff-4664-b75a-25d684cec5c1"
+        },
+        {
+          "name": "Update cart item - missing quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "472bc8ef-069a-42d4-aa06-6562725a3fa7",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/{{cartItemId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "{{cartItemId}}"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-472bc8ef-069a-42d4-aa06-6562725a3fa7"
+        },
+        {
+          "name": "Update cart item - quantity below minimum",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "4da84204-150d-44e9-863d-0bccff5fde69",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/{{cartItemId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "{{cartItemId}}"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-4da84204-150d-44e9-863d-0bccff5fde69"
+        },
+        {
+          "name": "Update cart item - unknown cart item",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "id": "dcd24741-d931-404f-9c2e-4095f903cb14",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/99999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "99999999"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-dcd24741-d931-404f-9c2e-4095f903cb14"
+        },
+        {
+          "name": "Update cart item - missing authorization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "e3c6930d-9ede-4347-a9ab-70dc53e1d95c",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/{{cartItemId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "{{cartItemId}}"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-e3c6930d-9ede-4347-a9ab-70dc53e1d95c"
+        },
+        {
+          "name": "Update cart item - invalid bearer token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "f1f90431-adfa-458a-bf1f-77e7576b45e6",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.token.value"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"quantity\":3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/cart/{{cartItemId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "{{cartItemId}}"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-f1f90431-adfa-458a-bf1f-77e7576b45e6"
+        },
+        {
+          "name": "Delete cart item - valid ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "id": "17eefaee-d076-4aa1-8946-4b40e88191f5",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart/{{cartItemId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "{{cartItemId}}"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-17eefaee-d076-4aa1-8946-4b40e88191f5"
+        },
+        {
+          "name": "Delete cart item - missing authorization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "6ed0bb3e-9403-44e5-9d9b-3e8b6f442813",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/cart/99999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "99999999"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-6ed0bb3e-9403-44e5-9d9b-3e8b6f442813"
+        },
+        {
+          "name": "Delete cart item - invalid bearer token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "1872c26c-775c-46e2-b7b2-2a128e87252c",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.token.value"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart/99999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "99999999"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-1872c26c-775c-46e2-b7b2-2a128e87252c"
+        },
+        {
+          "name": "Delete cart item - unknown ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "id": "18ceaa57-c512-4e1a-a2f6-79a1baf97eab",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/cart/99999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "cart",
+                "99999999"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-18ceaa57-c512-4e1a-a2f6-79a1baf97eab"
+        }
+      ],
+      "id": "a3230057-ecb4-486d-ba3b-3a750f3765fa",
+      "createdAt": "2026-12-18T13:32:04.000Z",
+      "updatedAt": "2026-12-18T13:32:04.000Z",
+      "uid": "26737025-a3230057-ecb4-486d-ba3b-3a750f3765fa"
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get orders - authenticated",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "id": "3f228958-e19f-4386-abac-101c1996930f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-3f228958-e19f-4386-abac-101c1996930f"
+        },
+        {
+          "name": "Get orders - missing authorization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "327a0fcf-1944-4918-8f1f-fdc2a1032d47",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-327a0fcf-1944-4918-8f1f-fdc2a1032d47"
+        },
+        {
+          "name": "Get orders - invalid bearer token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "475422ff-6edb-4d3e-8313-2bbaf245535f",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.token.value"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-475422ff-6edb-4d3e-8313-2bbaf245535f"
+        },
+        {
+          "name": "Place order - valid request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "id": "a82d8fbf-da80-46bb-b9cc-9db3d824a4c8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":2}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-a82d8fbf-da80-46bb-b9cc-9db3d824a4c8"
+        },
+        {
+          "name": "Place order - missing items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "e5d250b8-9b43-4936-8dbd-13d5a335a968",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-e5d250b8-9b43-4936-8dbd-13d5a335a968"
+        },
+        {
+          "name": "Place order - missing shipping",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "c2d0dc43-dc6e-4425-9b3e-b1a3f4da3e28",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-c2d0dc43-dc6e-4425-9b3e-b1a3f4da3e28"
+        },
+        {
+          "name": "Place order - missing payment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "743ae2c0-0044-4550-afd3-40ffc31cc3ee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-743ae2c0-0044-4550-afd3-40ffc31cc3ee"
+        },
+        {
+          "name": "Place order - empty items",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "d11d550d-02e4-48e3-996a-204d2c2dd1d4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-d11d550d-02e4-48e3-996a-204d2c2dd1d4"
+        },
+        {
+          "name": "Place order - quantity below minimum",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "adfe1d75-2086-400c-9214-792f013e788a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":0}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-adfe1d75-2086-400c-9214-792f013e788a"
+        },
+        {
+          "name": "Place order - invalid phone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "4b099958-fa58-43d4-a555-55ea13f4af9a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"12345\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-4b099958-fa58-43d4-a555-55ea13f4af9a"
+        },
+        {
+          "name": "Place order - invalid card number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "bf40f7e5-c4a1-42bf-a9ac-6613a0fb2e49",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-bf40f7e5-c4a1-42bf-a9ac-6613a0fb2e49"
+        },
+        {
+          "name": "Place order - invalid CVV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "7e5bffdf-8fb3-4114-a2a3-8ed5d6261575",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"12\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-7e5bffdf-8fb3-4114-a2a3-8ed5d6261575"
+        },
+        {
+          "name": "Place order - expired card",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "085f24fb-2644-4edd-b1f4-ab5a5af9c57a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"01/20\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-085f24fb-2644-4edd-b1f4-ab5a5af9c57a"
+        },
+        {
+          "name": "Place order - malformed expiry date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "id": "7a0f8538-6ac3-4a6b-ae04-51d2c435a14a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"2028-12\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-7a0f8538-6ac3-4a6b-ae04-51d2c435a14a"
+        },
+        {
+          "name": "Place order - missing authorization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "ec2c1005-7161-4c38-8184-bb834fa451b2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-ec2c1005-7161-4c38-8184-bb834fa451b2"
+        },
+        {
+          "name": "Place order - invalid bearer token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 401\", function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "id": "09148dd7-d901-4480-bc2e-e0026e0502ed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.token.value"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"items\":[{\"productId\":1,\"quantity\":1}],\"shipping\":{\"firstName\":\"Jane\",\"lastName\":\"Doe\",\"email\":\"jane@example.com\",\"phone\":\"0412345678\"},\"payment\":{\"cardNumber\":\"4111111111111111\",\"expiryDate\":\"12/28\",\"cvv\":\"123\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [],
+          "createdAt": "2026-12-18T13:32:04.000Z",
+          "updatedAt": "2026-12-18T13:32:04.000Z",
+          "uid": "26737025-09148dd7-d901-4480-bc2e-e0026e0502ed"
+        }
+      ],
+      "id": "08c7396b-5cf2-4ad3-bda6-1abb9e6205eb",
+      "createdAt": "2026-12-18T13:32:04.000Z",
+      "updatedAt": "2026-12-18T13:32:04.000Z",
+      "uid": "26737025-08c7396b-5cf2-4ad3-bda6-1abb9e6205eb"
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "authToken",
+      "value": ""
+    },
+    {
+      "key": "cartItemId",
+      "value": ""
+    }
+  ]
+}
